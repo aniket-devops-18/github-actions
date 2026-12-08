@@ -1,0 +1,17 @@
+name: MY-second Workflow
+on: workflow_dispatch
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: display current date
+        run: date
+
+      - name: display the hostname of runner
+        run: hostname
+
+      - name: create the directory and list it
+        run: |
+          mkdir -p devops-lab
+          ls -l devops-lab
