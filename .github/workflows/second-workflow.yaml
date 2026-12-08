@@ -15,3 +15,9 @@ jobs:
         run: |
           mkdir -p devops-lab
           ls -l devops-lab
+
+      - name: Display current user
+        run: whoami
+
+      - name: Dsiplay environmental variables
+        run: printenv
