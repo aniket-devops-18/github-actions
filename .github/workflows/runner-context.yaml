@@ -1,0 +1,22 @@
+name: Runner context lab
+on: workflow_dispatch
+jobs:
+  runner-information:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: runner-context
+        run: |
+          echo "${{ runner.os }}
+              ${{ runner.arch }}
+              ${{ runner.name }}
+              ${{ runner.temp }}
+              ${{ runner.tool_cache }}
+              ${{ runner.debug }}"
+
+      - name: checking the os for execution of job
+        if: runner.os == 'Linux'
+        run: echo "We can run the job"
+      - name: checking the os for eceution of job
+        if: runner.os != 'Linux'
+        run: echo "we can not run the job"
