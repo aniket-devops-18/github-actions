@@ -43,7 +43,7 @@ jobs:
     steps:
       - name: check build result
         run: |
-          echo "Build job result: {{needs.build.result }}"
+          echo "Build job result: ${{needs.build.result }}"
 
       - name: Deployment
         run: |
