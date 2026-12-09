@@ -1,0 +1,52 @@
+name: step-needs-context
+on: workflow_dispatch
+jobs:
+  build:
+    name: Build Application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Compile Application
+        id: Compile
+        run: |
+          echo "Starting compilation"
+          sleep 3
+          echo "Compilation successful"
+      - name: Package Application
+        id: Package
+        run: |
+          echo "Starting packaging"
+          sleep 3
+          echo "Packaging successful"
+      - name: Run Unit tests
+        id: test
+        run: |
+          echo "Running unit tests"
+          sleep 3
+          echo "Unit tests passed"
+
+      - name: check compilation output
+        run: |
+          echo "compilation result ${{ steps.compile.outcome }}"
+      - name: check package output
+        run: |
+          echo "package result ${{ steps.package.outcome }}"
+      - name: chck test output
+        run: |
+          echo "test result ${{steps.test.outcome}}"
+
+  deploy:
+    name: deploy Application
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: check build result
+        run: |
+          echo "Build job result: {{needs.build.result }}"
+
+      - name: Deployment
+        run: |
+          echo "starting deployment"
+          sleep 3
+          echo "ADS"
