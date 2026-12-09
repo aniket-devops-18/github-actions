@@ -23,7 +23,7 @@ jobs:
 
   security-scan:
     runs-on: ubuntu-latest
-    needs: [build-job, testing-job]
+    needs: [build, test]
     steps:
       - name: securiy-sacan
         run: |
