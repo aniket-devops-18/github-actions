@@ -1,0 +1,20 @@
+name: expression and context objcet
+on: workflow_dispatch
+jobs:
+  inspect-runner:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository-information
+        run: echo "Repository is ${{github.repository}}" #${{ expression }}
+
+      - name: user-information
+        run: echo "User is ${{github.actor}}"
+
+      - name: branch-information
+        run: echo "Branch name is ${{ github.ref_name }}"
+
+      - name: triggering event
+        run: echo "triggering event is ${{ github.event_name }}"
+
+      - name: os-runner user-information
+        run: echo "Runner os is ${{ runner.os }}"
