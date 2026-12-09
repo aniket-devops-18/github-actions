@@ -1,22 +1,27 @@
-name: Runner context lab
+name: Runner Context Lab
+
 on: workflow_dispatch
+
 jobs:
   runner-information:
     runs-on: ubuntu-latest
 
     steps:
-      - name: runner-context
-        run: |
-          echo "${{ runner.os }}
-              ${{ runner.arch }}
-              ${{ runner.name }}
-              ${{ runner.temp }}
-              ${{ runner.tool_cache }}
-              ${{ runner.debug }}"
+      - name: Check runner OS
+        run: echo "OS is ${{ runner.os }}"
 
-      - name: checking the os for execution of job
-        if: runner.os == 'Linux'
-        run: echo "We can run the job"
-      - name: checking the os for eceution of job
-        if: runner.os != 'Linux'
-        run: echo "we can not run the job"
+      - name: Check architecture
+        run: echo "Architecture is ${{ runner.arch }}"
+
+      - name: Check runner name
+        run: echo "Runner is ${{ runner.name }}"
+
+      - name: Check temporary directory
+        run: echo "Temp is ${{ runner.temp }}"
+
+      - name: Check tool cache
+        run: echo "Tool cache is ${{ runner.tool_cache }}"
+
+      - name: Linux condition
+        if: ${{ runner.os == 'Linux' }}
+        run: echo "Linux runner detected"
