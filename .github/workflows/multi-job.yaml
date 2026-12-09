@@ -1,0 +1,44 @@
+name: Multi-job Pipeline
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: build-job
+        run: |
+          echo "starting application build"
+          date
+          sleep 5
+          echo "Build completed sucessfuly"
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: testing-job
+        run: |
+          echo "starting application testing"
+          date
+          sleep 5
+          echo "Testing completed sucessfuly"
+
+  security-scan:
+    runs-on: ubuntu-latest
+    needs: [build-job, testing-job]
+    steps:
+      - name: securiy-sacan
+        run: |
+          echo "starting security-scan"
+          date
+          sleep 5
+          echo "security-scan completed sucessfuly"
+
+  deployment:
+    runs-on: ubuntu-latest
+    needs: security-scan
+    steps:
+      - name: depoyment-job
+        run: |
+          echo "Deploying application"
+          date
+          sleep 5
+          echo "deployement-sucessful"
