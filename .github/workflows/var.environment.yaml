@@ -1,0 +1,16 @@
+name: workflow-for-var-env
+on: workflow_dispatch
+jobs:
+  workflow-envs:
+    name: testing-for-envs
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: adding the env
+        env:
+          RELEASE_VERSION: stable
+        run: |
+          echo "Realease version is ${{RELEASE_VERSION}}"
+          echo "Application ${{vars.APP_ENV}}"
+          echo "Version ${{vars.APP_VERSION}}"
+          echo "environmant ${{vars.DEPLOY_ENV}}"

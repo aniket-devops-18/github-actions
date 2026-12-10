@@ -1,0 +1,20 @@
+name: environmental-variables
+on: workflow_dispatch
+env:
+  APP_NAME: Payment-service #Workflow-levl environmental variable
+
+jobs:
+  build:
+    name: build-job
+    runs-on: ubuntu-latest
+    env:
+      BUILD_ENV: deployment #job level environmantal variable
+
+    steps:
+      - name: adding the envs
+        env:
+          VERSION: 2.0.0 #step level environmant variable
+        run: |
+          echo "Application Name: ${{APP_NAME}}"
+          echo "Build environment: ${{BUILD_ENV}}"
+          echo "App version: ${{VERSION}}"

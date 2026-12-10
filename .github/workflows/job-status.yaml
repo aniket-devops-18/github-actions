@@ -1,0 +1,14 @@
+#with job status we can obtain the status of the job that we are running
+
+name: job-status-workflow
+on: workflow_dispatch
+jobs:
+  job-status:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: check job status
+        run: echo "checking"
+
+      - name: check
+        run: echo "${{job.status}}"

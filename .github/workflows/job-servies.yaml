@@ -1,0 +1,20 @@
+# sometimes we need a services like postgres or mysql to for integartion testing naf job.services gives info about it
+
+name: job-services
+on: workflow_dispatch
+jobs:
+  job-services:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: testpass
+          POSTGRES_DB: paymentdb
+        ports:
+          - 5432:5432
+
+    steps:
+      - name: print service user-information
+        run: echo "{{toJSON(job.services)}}"

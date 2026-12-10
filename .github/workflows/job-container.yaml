@@ -1,0 +1,17 @@
+# sometimes we  need a job to run inside a container so job.container gives information about the container
+
+name: job-container
+on: workflow_dispatch
+jobs:
+  job-container:
+    runs-on: ubuntu-latest
+
+    container:
+      image: node:22
+
+    steps:
+      - name: check Node version
+        run: node --version
+
+      - name: Print container information
+        run: echo "${{toJSON(job.container)}}"
