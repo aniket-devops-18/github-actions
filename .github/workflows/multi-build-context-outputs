@@ -1,0 +1,62 @@
+name: multi-outputs-context
+on: workflow_dispatch
+jobs:
+  build:
+    name: build-job-for-workflow
+    runs-on: ubuntu-latest
+    outputs:
+      app_version: ${{ steps.set-tag.outputs.tag }}
+
+    steps:
+      - name: output-for-the-tag
+        id: set-tag
+        run: echo "tag='2.1.0" >> "$GITHUB_OUTPUT"
+
+      - name: compile-job
+        id: compile
+        run: |
+          echo "Application-compiled"
+
+      - name: printing-outcome
+        run: |
+          echo "compilation result: "${{ steps.compile.outcome }}""
+
+  test:
+    name: test-jon-for-workflow
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: needs-build-result
+        run: echo "${{ needs.build.result }}"
+
+      - name: printing-application-version
+        run: echo "Application-version ${{ needs.build.outputs.app_version}}"
+
+      - name: testing-job
+        run: |
+          echo "testing-job"
+          sleep 3
+          echo "jon-sucessful"
+
+  Deploy:
+    name: deploy-job-for-workflow
+    runs-on: ubuntu-latest
+    needs: [build, test]
+
+    steps:
+      - name: needs-build-result
+        run: echo "build-result is ${{ needs.build.result }}"
+
+      - name: needs-test-result
+        run: echo "test-result is ${{ needs.test.result }}"
+
+      - name: output-of-build
+        run: echo "output is ${{ needs.build.outputs.app_version}}"
+
+#important-git-hub-files
+
+#Mechanism	Purpose
+#$GITHUB_OUTPUT	Pass output from one step to another
+#$GITHUB_ENV	Set an environment variable for subsequent steps in the same job
+#$GITHUB_PATH	Add a directory to PATH for subsequent steps
