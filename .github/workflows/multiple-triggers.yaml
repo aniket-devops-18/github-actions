@@ -1,0 +1,16 @@
+name: Multiple-triggers
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  triggers:
+    name: Multiple-triggers
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: workflow-check
+        run: echo "workflow-trigged-sucessfully"
+
+      - name: github-event-for-checking-trigger
+        run: echo "workflow triggerd by ${{ github.event_name }}
