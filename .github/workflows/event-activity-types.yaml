@@ -1,0 +1,16 @@
+name: activity-type
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+jobs:
+  pr-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: print event
+        run: echo "${{ github.event_name }}"
+      - name: print activity-type
+        run: echo "${{ github.event.action }}"

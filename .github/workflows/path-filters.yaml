@@ -1,0 +1,42 @@
+name: path-filters
+on:
+  push:
+    paths:
+      - "src/*"
+      - "dockerfile"
+jobs:
+  paths:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: paths
+        run: echo "relevant-application-files-changed"
+
+---
+name: paths-ignored
+on:
+  push:
+    paths-ignore:
+      - "Read.me"
+jobs:
+  path-ignored:
+    runs-on: ubuntu-latest
+    steps:
+      - name: path-ignored
+        run: echo "relavent path ignored"
+
+---
+name: tag-filter-lab
+
+on:
+  push:
+    tags: #tags-ignore
+      - "v1.*"
+      - "v2.*"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print tag
+        run: echo "${{ github.ref_name }}"
