@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: chekout Repository
-        uses: actions/checkout@4
+        uses: actions/checkout@3
 
       - name: check pwd
         run: pwd
